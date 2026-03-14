@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: ssv
+
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:ssv;MODE=Oracle;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: alpha
+    tagsSorter: alpha
+
+ssv:
+  security:
+    jwt:
+      secret: ${SSV_JWT_SECRET:local-dev-secret-change-me-32-bytes-min}
+      expiration-minutes: ${SSV_JWT_EXPIRES_MINUTES:60}
+  redis:
+    host: ${SSV_REDIS_HOST:localhost}
+    port: ${SSV_REDIS_PORT:6379}
+    cache-ttl-seconds: ${SSV_REDIS_CACHE_TTL:300}
+  rate-limit:
+    window-seconds: ${SSV_RATE_WINDOW_SECONDS:60}
+    max-requests: ${SSV_RATE_MAX_REQUESTS:60}
+
+logging:
+  level:
+    root: INFO
+    com.david.ssv: INFO
+    org.hibernate.SQL: INFO
